@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d20">
+<title>AI Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#101b38;border-bottom:1px solid #263c70}
+header h1{margin:0;color:#55aaff;font-size:25px}
+header p{color:#b7c7e6;font-size:13px}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:#111d38;border:1px solid #293d69;border-radius:15px;padding:17px;margin-bottom:17px}
+h2{font-size:19px;margin-top:0;color:#66b5ff}
+label{display:block;margin:14px 0 7px;font-size:14px}
+textarea,select,input{width:100%;padding:13px;border:1px solid #40547d;border-radius:9px;background:#09132b;color:white;font-size:15px}
+textarea{min-height:105px;resize:vertical}
+input[type=file]{padding:10px}
+button{width:100%;padding:15px;background:#1678ef;border:0;border-radius:10px;color:white;font-size:16px;font-weight:bold;margin-top:15px}
+button:active{background:#0753ad}
+.preview{width:100%;max-height:260px;object-fit:contain;margin-top:12px;border-radius:10px;display:none}
+.note{color:#aebedb;font-size:12px;line-height:1.6}
+#status{color:#70c4ff;line-height:1.6}
+footer{text-align:center;color:#91a3c4;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 AI VIDEO STUDIO</h1>
+<p>Your imagination, our AI, amazing videos!</p>
+</header>
+<main>
+<div class="card">
+<h2>🎥 Create Your Video</h2>
+<label>Choose video creation method</label>
+<select id="method">
+<option value="image">Image to Video</option>
+<option value="text">Text Prompt to Video</option>
+</select>
+<div id="imageArea">
+<label>Upload your image</label>
+<input type="file" id="image" accept="image/*">
+<img id="preview" class="preview">
+</div>
+<label>Describe your video or write a prompt</label>
+<textarea id="prompt" placeholder="Example: A beautiful cinematic scene of a horse running through green mountains at sunset..."></textarea>
+<label>Video style</label>
+<select id="style">
+<option>Ultra Realistic</option>
+<option>Cinematic</option>
+<option>Animation</option>
+<option>Cartoon</option>
+<option>Fantasy</option>
+<option>Historical</option>
+</select>
+<label>Language</label>
+<select id="language">
+<option>English</option>
+<option>Urdu</option>
+<option>Arabic</option>
+<option>Hindi</option>
+<option>French</option>
+<option>Spanish</option>
+<option>Other languages</option>
+</select>
+<label>Voice and sound</label>
+<select id="voice">
+<option>Voice and background sound</option>
+<option>Voice only</option>
+<option>Background sound only</option>
+<option>No sound</option>
+</select>
+<button onclick="generate()">✨ Generate Video</button>
+<p id="status" class="note">Your video generation service will be connected in the next development step.</p>
+</div>
+
+<div class="card">
+<h2>📥 My Video Studio</h2>
+<p class="note">Your generated videos will be available here after we connect the AI video generation service.</p>
+<button onclick="alert('Video download will be available after connecting the generation service.')">Download Videos</button>
+</div>
+<div class="card">
+<h2>🌍 About AI Video Studio</h2>
+<p class="note">Create videos from images and text prompts. Explore realistic scenes, animations, voiceovers and multilingual creativity.</p>
+</div>
+</main>
+<footer>AI Video Studio © 2026</footer>
+<script>
+const method=document.getElementById('method');
+const imageArea=document.getElementById('imageArea');
+const imageInput=document.getElementById('image');
+const preview=document.getElementById('preview');
+
+method.onchange=()=>{
+imageArea.style.display=method.value==='image'?'block':'none';
+};
+
+imageInput.onchange=()=>{
+const file=imageInput.files[0];
+if(file){
+preview.src=URL.createObjectURL(file);
+preview.style.display='block';
+}
+};
+
+function generate(){
+const prompt=document.getElementById('prompt').value.trim();
+if(!prompt){
+document.getElementById('status').textContent='Please write a video prompt first.';
+return;
+}
+if(method.value==='image'&&!imageInput.files.length){
+document.getElementById('status').textContent='Please upload an image first.';
+return;
+}
+document.getElementById('status').textContent=
+'Your settings are ready! AI video generation is not connected yet. We will connect a video generation service in the next step.';
+}
+</script>
+</body>
+</html>
